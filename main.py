@@ -29,14 +29,18 @@ LETTER = (
 )
 
 
-def main() -> None:
-    text = LETTER
-    # Gate: 1 to 700 characters, not only white space, valid UTF-8.
+def validate_entry(text: str) -> str:
+    """Gate: 1 to 700 characters, not only white space, valid UTF-8."""
     if not 1 <= len(text) <= 700:
         raise SystemExit(f"entry is {len(text)} characters, must be 1-700")
     if not text.strip():
         raise SystemExit("entry is only white space")
     text.encode("utf-8")
+    return text
+
+
+def main() -> None:
+    text = validate_entry(LETTER)
 
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
